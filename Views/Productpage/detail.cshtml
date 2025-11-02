@@ -1,0 +1,332 @@
+﻿@model shoppingcart.Data.Product
+@{
+    ViewBag.Title = "detail";
+}
+<!-- BREADCRUMB -->
+<div id="breadcrumb" class="section">
+    <!-- container -->
+    <div class="container">
+        <!-- row -->
+        <div class="row">
+            <div class="col-md-12">
+                <ul class="breadcrumb-tree">
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">@Model.ProductName</a></li>
+                   
+                    
+                </ul>
+            </div>
+        </div>
+        <!-- /row -->
+    </div>
+    <!-- /container -->
+</div>
+
+<!-- /BREADCRUMB -->
+<!-- SECTION -->
+<div class="section">
+    <!-- container -->
+    <div class="container">
+        <!-- row -->
+        <div class="row">
+            <!-- Product main img -->
+            <div class="col-md-5 col-md-push-2">
+                <div id="product-main-img">
+                    @if (!string.IsNullOrEmpty(Model.ImageUrl))
+                    {
+                        <div class="product-preview">
+                            <img src="@Model.ImageUrl" alt="">
+                        </div>
+                    }
+                    @if (!string.IsNullOrEmpty(Model.ImageUrl2))
+                    {
+                        <div class="product-preview">
+                            <img src="@Model.ImageUrl2" alt="">
+                        </div>
+                    }
+                    @if (!string.IsNullOrEmpty(Model.ImageUrl3))
+                    {
+                        <div class="product-preview">
+                            <img src="@Model.ImageUrl3" alt="">
+                        </div>
+                    }
+                    @if (!string.IsNullOrEmpty(Model.ImageUrl4))
+                    {
+                        <div class="product-preview">
+                            <img src="@Model.ImageUrl4" alt="">
+                        </div>
+                    }
+                </div>
+            </div>
+
+            <!-- /Product main img -->
+            <!-- Product thumb imgs -->
+            <div class="col-md-2 col-md-pull-5">
+                <div id="product-imgs">
+                    @if (!string.IsNullOrEmpty(Model.ImageUrl))
+                    {
+                        <div class="product-preview">
+                            <img src="@Model.ImageUrl" alt="">
+                        </div>
+                    }
+                    @if (!string.IsNullOrEmpty(Model.ImageUrl2))
+                    {
+                        <div class="product-preview">
+                            <img src="@Model.ImageUrl2" alt="">
+                        </div>
+                    }
+                    @if (!string.IsNullOrEmpty(Model.ImageUrl3))
+                    {
+                        <div class="product-preview">
+                            <img src="@Model.ImageUrl3" alt="">
+                        </div>
+                    }
+                    @if (!string.IsNullOrEmpty(Model.ImageUrl4))
+                    {
+                        <div class="product-preview">
+                            <img src="@Model.ImageUrl4" alt="">
+                        </div>
+                    }
+                </div>
+            </div>
+
+            <!-- /Product thumb imgs -->
+            <!-- Product details -->
+            <div class="col-md-5">
+                <div class="product-details">
+                    <h2 class="product-name">@Model.ProductName</h2>
+
+                    <div>
+                        <h3 class="product-price">@Model.Price</h3>
+                        <span class="product-available">In Stock</span>
+                    </div>
+                    <p>@Model.Shortdescription</p>
+
+
+                    <form enctype="multipart/form-data" method="post" action="/Checkout/AddtoCart">
+                        <input type="hidden" name="ProductId" value="@Model.ProductId" />
+                        <input type="hidden" name="ProductName" value="@Model.ProductName" />
+                        <input type="hidden" name="Price" value="@Model.Price" />
+                        <input type="hidden" name="ImageUrL" value="@Model.ImageUrl" />
+
+                        <div class="add-to-cart">
+                            <div class="qty-label">
+                                Qty
+                                <div class="input-number">
+                                    <input type="number" value="1" min="1" name="Quantity">
+                                    <span class="qty-up">+</span>
+                                    <span class="qty-down">-</span>
+                                </div>
+                            </div>
+
+                            <button class="add-to-cart-btn" type="submit"><i class="fa fa-shopping-cart"></i> add to cart</button>
+                        </div>
+
+                    </form>
+                    <form method="post" action="/checkout/wishlist" style="display:inline;">
+                        <input type="hidden" name="productId" value="@Model.ProductId" />
+                        <button type="submit" class="add-to-wishlist">
+                            <i class="fa fa-heart-o"></i> Add to Wishlist
+                        </button>
+                    </form>
+
+
+                    <ul class="product-links">
+                        <li>Category:</li>
+                        <li><a href="#">@Model.ProductName</a></li>
+                        <li><a href="#">@Model.ProductType.TypeName</a></li>
+                    </ul>
+
+
+
+                </div>
+            </div>
+            <!-- /Product details -->
+            <!-- Product tab -->
+            <div class="col-md-12">
+                <div id="product-tab">
+                    <!-- product tab nav -->
+                    <ul class="tab-nav">
+                        <li class="active"><a data-toggle="tab" href="#tab1">Description</a></li>
+                        <li><a data-toggle="tab" href="#tab2">Details</a></li>
+                        <li><a data-toggle="tab" href="#tab3">Reviews</a></li>
+                    </ul>
+                    <!-- /product tab nav -->
+                    <!-- product tab content -->
+                    <div class="tab-content">
+                        <!-- tab1  -->
+                        <div id="tab1" class="tab-pane fade in active">
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <p>@Model.Longdescription</p>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- /tab1  -->
+                        <!-- tab2  -->
+                        <div id="tab2" class="tab-pane fade in">
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <p>@Model.Longdescription</p>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- /tab2  -->
+                        <!-- tab3  -->
+                        <div id="tab3" class="tab-pane fade in">
+                            <div class="row">
+
+                                @{
+                                    @Html.Action("Reviews", "Productpage", new { id = Model.ProductId })
+
+                                }
+
+
+                                <!-- Review Form -->
+                                <div class="col-md-3">
+                                    <div id="review-form">
+                                        <form class="review-form" method="post" action="/Productpage/Reviews">
+                                            <input type="hidden" name="ProductId" value="@Model.ProductId" />
+                                            <input type="hidden" name="UserId" value="@Session["UserId"]" />
+                                            <input type="hidden" name="CreatedAt" value="@Model.CreatedAt" />
+
+                                            <textarea class="input" placeholder="Your Review" name="Description"></textarea>
+                                            <div class="input-rating">
+                                                <span>Your Rating: </span>
+                                                <div class="stars">
+                                                    <input id="star5" name="Rating" value="5" type="radio"><label for="star5"></label>
+                                                    <input id="star4" name="Rating" value="4" type="radio"><label for="star4"></label>
+                                                    <input id="star3" name="Rating" value="3" type="radio"><label for="star3"></label>
+                                                    <input id="star2" name="Rating" value="2" type="radio"><label for="star2"></label>
+                                                    <input id="star1" name="Rating" value="1" type="radio"><label for="star1"></label>
+                                                </div>
+                                            </div>
+                                            <button type="submit" class="primary-btn">Submit</button>
+                                        </form>
+                                    </div>
+                                </div>
+                                <!-- /Review Form -->
+                            </div>
+                        </div>
+                        <!-- /tab3  -->
+                    </div>
+                    <!-- /product tab content  -->
+                </div>
+            </div>
+            <!-- /product tab -->
+        </div>
+        <!-- /row -->
+    </div>
+    <!-- /container -->
+</div>
+<!-- /SECTION -->
+<!-- Section -->
+<div class="section">
+    <!-- container -->
+    <div class="container">
+        <!-- row -->
+        <div class="row">
+
+            <div class="col-md-12">
+                <div class="section-title text-center">
+                    <h3 class="title">Related Products</h3>
+                </div>
+            </div>
+
+         @{ 
+             Html.RenderAction("relatedproducts", "Productpage", new {id=Model.ProductTypeId, proId=Model.ProductId});
+         }
+
+
+            <div class="clearfix visible-sm visible-xs"></div>
+
+           
+
+        </div>
+        <!-- /row -->
+    </div>
+    <!-- /container -->
+</div>
+<!-- /Section -->
+<!-- NEWSLETTER -->
+<div id="newsletter" class="section">
+    <!-- container -->
+    <div class="container">
+        <!-- row -->
+        <div class="row">
+            <div class="col-md-12">
+                <div class="newsletter">
+                    <p>Sign Up for the <strong>NEWSLETTER</strong></p>
+                    <form>
+                        <input class="input" type="email" placeholder="Enter Your Email">
+                        <button class="newsletter-btn"><i class="fa fa-envelope"></i> Subscribe</button>
+                    </form>
+                    <ul class="newsletter-follow">
+                        <li>
+                            <a href="#"><i class="fa fa-facebook"></i></a>
+                        </li>
+                        <li>
+                            <a href="#"><i class="fa fa-twitter"></i></a>
+                        </li>
+                        <li>
+                            <a href="#"><i class="fa fa-instagram"></i></a>
+                        </li>
+                        <li>
+                            <a href="#"><i class="fa fa-pinterest"></i></a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <!-- /row -->
+    </div>
+    <!-- /container -->
+</div>y
+
+<style>
+
+    .add-to-wishlist {
+        background-color: #f7273a; /* red from your screenshot */
+        color: #fff;
+        border: none;
+        border-radius: 25px; /* makes it oval */
+        padding: 10px 24px;
+        font-weight: bold;
+        text-transform: uppercase;
+        font-size: 14px;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px; /* space between icon and text */
+        transition: background-color 0.2s ease;
+    }
+
+        .add-to-wishlist i {
+            font-size: 16px;
+        }
+
+        .add-to-wishlist:hover {
+            background-color: #d91f31; /* slightly darker on hover */
+        }
+
+</style>
+<script>
+    $('#product-main-img').slick({
+        infinite: true,
+        speed: 300,
+        slidesToShow: 1,
+        slidesToScroll: 1,
+        fade: true,
+        asNavFor: '#product-imgs',
+    });
+
+    $('#product-imgs').slick({
+        slidesToShow: 3,
+        slidesToScroll: 1,
+        asNavFor: '#product-main-img',
+        dots: true,
+        centerMode: true,
+        focusOnSelect: true
+    });
+
+</script>

@@ -1,0 +1,97 @@
+﻿@model IEnumerable<shoppingcart.Data.Review>
+
+@{
+    ViewBag.Title = "Reviews";
+}
+
+
+
+
+    <!-- Rating Summary -->
+    <div class="col-md-3">
+        <div id="rating">
+            <div class="rating-avg">
+                <span>@Math.Round(ViewBag.AvgRating, 1)</span>
+
+                <!-- Show stars with if/else -->
+                <div class="rating-stars">
+                    @if (ViewBag.AvgRating >= 1)
+                    {<i class="fa fa-star"></i> }
+                    else
+                    { <i class="fa fa-star-o"></i>}
+                    @if (ViewBag.AvgRating >= 2)
+                    {<i class="fa fa-star"></i> }
+                    else
+                    { <i class="fa fa-star-o"></i>}
+                    @if (ViewBag.AvgRating >= 3)
+                    {<i class="fa fa-star"></i> }
+                    else
+                    { <i class="fa fa-star-o"></i>}
+                    @if (ViewBag.AvgRating >= 4)
+                    {<i class="fa fa-star"></i> }
+                    else
+                    { <i class="fa fa-star-o"></i>}
+                    @if (ViewBag.AvgRating >= 5)
+                    {<i class="fa fa-star"></i> }
+                    else
+                    { <i class="fa fa-star-o"></i>}
+                </div>
+            </div>
+            <p>@ViewBag.TotalReviews Reviews</p>
+
+            <!-- Rating breakdown -->
+            <ul class="rating">
+                <li>5 Stars: @ViewBag.FiveStar</li>
+                <li>4 Stars: @ViewBag.FourStar</li>
+                <li>3 Stars: @ViewBag.ThreeStar</li>
+                <li>2 Stars: @ViewBag.TwoStar</li>
+                <li>1 Star: @ViewBag.OneStar</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Reviews List -->
+    <div class="col-md-6">
+        <div id="reviews">
+            <ul class="reviews">
+                @foreach (var review in Model)
+                {
+                    <li>
+                        <div class="review-heading">
+                            <h5 class="name">User @review.UserId</h5>
+                            <p class="date">@review.CreatedAt</p>
+
+                            <div class="review-rating">
+                                @if (review.Rating >= 1)
+                                {<i class="fa fa-star"></i> }
+                                else
+                                { <i class="fa fa-star-o empty"></i>}
+                                @if (review.Rating >= 2)
+                                {<i class="fa fa-star"></i> }
+                                else
+                                { <i class="fa fa-star-o empty"></i>}
+                                @if (review.Rating >= 3)
+                                {<i class="fa fa-star"></i> }
+                                else
+                                { <i class="fa fa-star-o empty"></i>}
+                                @if (review.Rating >= 4)
+                                {<i class="fa fa-star"></i> }
+                                else
+                                { <i class="fa fa-star-o empty"></i>}
+                                @if (review.Rating >= 5)
+                                {<i class="fa fa-star"></i> }
+                                else
+                                { <i class="fa fa-star-o empty"></i>}
+                            </div>
+                        </div>
+
+                        <div class="review-body">
+                            <p>@review.Description</p>
+                        </div>
+                    </li>
+                }
+            </ul>
+        </div>
+    </div>
+
+  

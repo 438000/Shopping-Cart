@@ -1,0 +1,62 @@
+﻿
+@{
+    ViewBag.Title = "TermsandConditions";
+}
+
+
+<div class="container">
+    <div class="page-container">
+        <h2>Terms & Conditions</h2>
+        <p>By using this website, you agree to the following terms:</p>
+        <ul id="Alpha">
+            <li>All products (Books, Stationery, Gadgets) are subject to availability.</li>
+            <li>Prices may change without prior notice.</li>
+            <li>Orders must be paid in full before shipping.</li>
+            <li>We are not responsible for delays caused by courier services.</li>
+        </ul>
+    </div>
+</div>
+<style>
+    body {
+        background-color: #f9f9f9;
+        font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    }
+
+    .page-container {
+        background: #fff;
+        padding: 30px;
+        margin: 50px auto;
+        max-width: 800px;
+        border-radius: 8px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+        font-weight: bold;
+        margin-bottom: 20px;
+        color: #b32d2e; /* reddish theme */
+    }
+
+    p {
+        font-size: 16px;
+        line-height: 1.6;
+        color: #333;
+    }
+
+    #Alpha {
+        margin-top: 15px;
+    }
+
+        #Alpha li {
+            font-size: 16px;
+            line-height: 1.8;
+            color: #444;
+            padding-left: 5px;
+        }
+
+            #Alpha li::before {
+                content: "✔ ";
+                color: #b32d2e; /* red check icon */
+                font-weight: bold;
+            }
+</style>

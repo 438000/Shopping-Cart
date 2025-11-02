@@ -1,0 +1,126 @@
+﻿@model shoppingcart.Data.User
+
+@using shoppingcart.Common
+@{
+
+    ViewBag.Title = "Checkoutpage";
+    var cartitem =  new List<Cart>();
+    if (Session["Cart"] != null)
+    {
+         cartitem = Session["Cart"] as List<Cart>;
+    }
+    
+    decimal grandtotal = 0;
+}
+
+<div id="breadcrumb" class="section">
+    <!-- container -->
+    <div class="container">
+        <!-- row -->
+        <div class="row">
+            <div class="col-md-12">
+                <h3 class="breadcrumb-header">Checkout</h3>
+                <ul class="breadcrumb-tree">
+                    <li><a href="#">Home</a></li>
+                    <li class="active">Checkout</li>
+                </ul>
+            </div>
+        </div>
+        <!-- /row -->
+    </div>
+    <!-- /container -->
+</div>
+<!-- /BREADCRUMB -->
+<!-- SECTION -->
+<form method="post" enctype="multipart/form-data" action="/checkout/Checkoutpage">
+   <input type="hidden" name="UserId" value="@Model.UserId" />
+
+
+    <div class="section">
+        <!-- container -->
+        <div class="container">
+            <!-- row -->
+            <div class="row">
+
+                <div class="col-md-7">
+                    <!-- Billing Details -->
+                    <div class="billing-details">
+                        <div class="section-title">
+                            <h3 class="title">Your Information</h3>
+                        </div>
+                        <div class="form-group">
+                            <input class="input" value="@Model.UserFirstName" type="text" name="UserFirstName" placeholder="First Name">
+                        </div>
+                        <div class="form-group">
+                            <input class="input" type="text" value="@Model.LastName" name="Lastname" placeholder="Last Name">
+                        </div>
+                        <div class="form-group">
+                            <input class="input" type="email" name="email" value="@Model.Email" placeholder="Email" disabled>
+                        </div>
+                        <div class="form-group">
+                            <input class="input" type="text" name="Address" value="@Model.Address" placeholder="Address">
+                        </div>
+                        <div class="form-group">
+                            <input class="input" type="text" name="City" value="@Model.City" placeholder="City">
+                        </div>
+                        <div class="form-group">
+                            <input class="input" type="text" name="Country" value="@Model.Country" placeholder="Country">
+                        </div>
+                        <div class="form-group">
+                            <input class="input" type="text" name="ZIPCode" value="@Model.ZIPCode" placeholder="ZIP Code">
+                        </div>
+                        <div class="form-group">
+                            <input class="input" type="tel" name="Telephone" value="@Model.Telephone" placeholder="Telephone">
+                        </div>
+
+                    </div>
+                    <!-- /Billing Details -->
+                    <!-- Shiping Details -->
+                    <!-- /Shiping Details -->
+                    <!-- Order notes -->
+                    <!-- /Order notes -->
+                </div>
+
+                <!-- Order Details -->
+                <div class="col-md-5 order-details">
+                    <div class="section-title text-center">
+                        <h3 class="title">Your Order</h3>
+                    </div>
+                    <div class="order-summary">
+                        <div class="order-col">
+                            <div><strong>PRODUCT</strong></div>
+                            <div><strong>TOTAL</strong></div>
+                        </div>
+
+                        <div class="order-products">
+                            @foreach (var item in cartitem)
+                            {
+                                var subtotal = item.Price * item.Quantity;
+                                grandtotal = grandtotal + subtotal;
+                                <div class="order-col">
+                                    <div>@item.Quantity x @item.ProductName </div>
+                                    <div>@subtotal</div>
+                                </div>
+
+                            }
+
+
+                        </div>
+
+                        <div class="order-col">
+                            <div><strong>TOTAL</strong></div>
+                            <div><strong class="order-total">@grandtotal</strong></div>
+                        </div>
+                    </div>
+
+
+                    <button type="submit" class="primary-btn order-submit" style="width:100%">Place Order</button>
+                </div>
+                <!-- /Order Details -->
+            </div>
+            <!-- /row -->
+        </div>
+        <!-- /container -->
+    </div>
+    <!-- /SECTION -->
+</form>

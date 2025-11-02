@@ -1,0 +1,50 @@
+﻿@model IEnumerable<shoppingcart.Data.Product>
+@{
+    ViewBag.Title = "Index";
+    Layout = null;
+
+}
+<link href="~/Content/frontend/css/login.css" />
+
+
+<div class="products-slick" data-nav="#slick-nav-1">
+    @foreach (var item in Model)
+    {
+        <div class="product">
+            <div class="product-img">
+                <img src="~/content/frontend/img/default.png" alt="">
+            </div>
+            <div class="product-body">
+                <p class="product-category">@item.ProductType.TypeName</p>
+                <h3 class="product-name"><a href="~/productpage/detail/@item.ProductId">@item.ProductName</a></h3>
+                @if (@item.Shortdescription.Length > 50)
+                {
+                    <p class="product-description">@item.Shortdescription.Substring(0, 50)</p>
+                }
+                else
+                {
+                    <p class="product-description">@item.Shortdescription</p>
+                }
+                <h3 class="product-img" style="width: 150px; height: 200px; object-fit: cover; text-align: center;"><img src="@item.ImageUrl" /></h3>
+                <h4 class="product-price">$@item.Price</h4>
+                <div class="product-rating">
+                    <i class="fa fa-star"></i><i class="fa fa-star"></i>
+                    <i class="fa fa-star"></i><i class="fa fa-star"></i>
+                    <i class="fa fa-star-o"></i>
+                </div>
+                <div class="product-btns">
+                    <button class="add-to-wishlist" onclick="location.href='/checkout/wishlist'">
+                        <i class="fa fa-heart-o"></i>
+                    </button>
+
+                    <button class="quick-view"  onclick="location.href='/Productpage/detail/@item.ProductId'">
+                    <i class="fa fa-eye"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="add-to-cart">
+                <button class="add-to-cart-btn" onclick="location.href='@Url.Action("AddtoCart", "Checkout", new { id = item.ProductId })'"><i class="fa fa-shopping-cart"></i> add to cart</button>
+            </div>
+        </div>
+    }
+</div>

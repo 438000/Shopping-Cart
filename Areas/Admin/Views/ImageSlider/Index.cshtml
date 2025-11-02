@@ -1,0 +1,80 @@
+﻿@model IEnumerable<shoppingcart.Data.CarouselImage>
+
+@{
+    ViewBag.Title = "Index";
+}
+
+<main class="app-main">
+    <!--begin::App Content Header-->
+    <div class="app-content-header">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-sm-6"><h3 class="mb-0">Image Slider Table</h3></div>
+                <div class="col-sm-6">
+                    <ol class="breadcrumb float-sm-end">
+                        <li class="breadcrumb-item"><a href="#">Home</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">Slider Table Detail</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--end::App Content Header-->
+    <!--begin::App Content-->
+    <div class="app-content">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-md-12">
+
+                    <!-- Image Slider Table Card -->
+                    <div class="card mb-4">
+                        <div class="card-header">
+                            <h3 class="card-title ">
+                                Users Table Detail
+                            </h3>
+                            <a href="/Admin/ImageSlider/Create" class="btn btn-success float-end">
+                                <i class="bi bi-plus-circle me-1"></i> Create
+                            </a>
+                           
+                        </div>
+                        <div class="card-body p-0">
+                            <table class="table table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>SliderId</th>
+                                        <th>Image</th>
+                                        <th>Title</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var item in Model)
+                                    {
+                                        <tr class="align-middle">
+                                            <td>@item.CarouselId</td>
+                                            <td><img src="@item.ImageUrl" alt="Slide 1" width="120"></td>
+                                            <td>@item.Title</td>
+                                            <td>
+                                                <a href="/Admin/ImageSlider/Edit/@item.CarouselId" class="btn btn-warning">
+                                                    <i class="bi bi-pencil-square me-1"></i> Edit
+                                                </a>
+                                                <a href="/Admin/ImageSlider/Delete/@item.CarouselId" class="btn btn-danger">
+                                                     <i class="bi bi-trash me-1"></i>Delete
+                                                    </a>
+                                            </td>
+                                        </tr>
+                                    }
+
+
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <!-- /.card -->
+                </div>
+                <!-- /.col -->
+            </div>
+        </div>
+    </div>
+    <!--end::App Content-->
+</main>

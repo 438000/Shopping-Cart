@@ -1,0 +1,75 @@
+﻿@model shoppingcart.Data.Order
+
+@{
+    ViewBag.Title = "OrderInvoice";
+  
+    decimal grandtotal = 0;
+}
+
+<div class="container-fluid">
+    <div class="d-flex justify-content-between align-items-end mb-3">
+        <div>
+            <h3 class="mb-1">INVOICE</h3>
+
+        </div>
+        <div class="text-end">
+            <div><strong>OrderId:</strong>@Model.OrderId</div>
+            <div><strong>Date:</strong>@Model.OrderDate</div>
+        </div>
+    </div>
+
+    <div class="row g-3 mb-3">
+        <div class="col-md-6">
+            <h6 class="text-muted mb-1">Billed To</h6>
+            <div class="fw-semibold">@Model.User.UserFirstName @Model.User.LastName</div>
+            <div class="small">@Model.User.Address , @Model.User.City , @Model.User.Country</div>
+        </div>
+
+    </div>
+
+    <div class="table-responsive mb-3">
+        <table class="table table-bordered table-sm align-middle mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th class="text-center" style="width:48%;">Item</th>
+                    <th class="text-center" style="width:12%;">Quantity</th>
+                    <th class="text-end" style="width:12%;">Unit</th>
+                    <th class="text-end" style="width:12%;">Subtotal</th>
+                   
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model.OrderItems)
+                {
+                    var subtotal = item.Price * item.Quantity;
+                    grandtotal = grandtotal + subtotal;
+                <tr>
+                    <td class="text-center">@item.Product.ProductName</td>
+                    <td class="text-center">@item.Quantity</td>
+                    <td class="text-end">@item.Price</td>
+                    <td class="text-end">
+                        <div>@subtotal</div>
+                    </td>
+                   
+                </tr>
+                }
+              
+            </tbody>
+            <tfoot>
+               
+                <tr class="table-light">
+                    <th colspan="3" class="text-end">Grand Total</th>
+                    <th class="text-end">@grandtotal</th>
+                </tr>
+            </tfoot>
+        </table>
+    </div>
+
+    <div class="small text-muted my-2">
+        <strong>Notes:</strong> Thanks for your purchase!
+    </div>
+
+
+</div>
+
+

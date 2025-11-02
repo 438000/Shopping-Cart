@@ -1,0 +1,70 @@
+﻿
+@{
+    ViewBag.Title = "Index";
+}
+@section Styles {
+    <link href="@Url.Content("~/Content/frontend/css/signup.css")" rel="stylesheet" />
+}
+
+@if (ViewBag.Message != null)
+{
+    <label class="alert alert-danger" style="width:100%; text-align:center">@ViewBag.Message</label>
+}
+
+<div id="A" class="container">
+    <div class="form-container">
+        <h1>Sign Up</h1>
+        <p>Enter your Signup credentials</p>
+
+        <form enctype="multipart/form-data" method="post" action="/signup/index">
+            <div class="col-md-12">
+                <label for="Name">First Name:</label>
+                <input type="text" placeholder="Your Name" name="UserFirstName">
+            </div>
+            <div class="col-md-12">
+                <label for="Name">Last Name:</label>
+                <input type="text" placeholder="Your Name" name="Lastname">
+            </div>
+
+            <div class="col-md-12">
+                <label for="email">Email:</label>
+                <input type="email" placeholder="Your Email" name="Email">
+            </div>
+
+            <div class="col-md-12">
+                <label for="password">Password:</label>
+                <input type="password" id="PasswordHash" placeholder="Your Password" name="PasswordHash">
+            </div>
+
+            <div class="col-md-12">
+                <label for="confirm-password">Confirm Password:</label>
+                <input type="password" id="ConfirmPasswrod" placeholder="Confirm Password">
+                <small id="passwordError" style="color: red; display: none;">Passwords do not match</small>
+            </div>
+
+
+
+
+            <div class="col-md-12" style="margin-top:5%">
+                <button type="submit">Sign Up</button>
+            </div>
+        </form>
+
+
+
+        <p class="signup-text">Already have an account? <a href="~/login/index">Login here</a></p>
+    </div>
+</div>
+<script>
+    document.getElementById("ConfirmPasswrod").addEventListener("input", function () {
+        var password = document.getElementById("PasswordHash").value;
+        var confirmPassword = this.value;
+        var error = document.getElementById("passwordError");
+
+        if (password !== confirmPassword) {
+            error.style.display = "block";
+        } else {
+            error.style.display = "none";
+        }
+    });
+</script>

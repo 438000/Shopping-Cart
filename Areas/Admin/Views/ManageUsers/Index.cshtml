@@ -1,0 +1,98 @@
+﻿@model IEnumerable<shoppingcart.Data.User>
+@{
+    ViewBag.Title = "Index";
+}
+
+<main class="app-main">
+    <!--begin::App Content Header-->
+    <div class="app-content-header">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-sm-6"><h3 class="mb-0">Users Table</h3></div>
+                <div class="col-sm-6">
+                    <ol class="breadcrumb float-sm-end">
+                        <li class="breadcrumb-item"><a href="#">Home</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">Users Table Detail</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--end::App Content Header-->
+    <!--begin::App Content-->
+    <div class="app-content">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-md-12">
+
+                    <!-- Users Table Card -->
+                    <div class="card mb-4">
+                        <div class="card-header ">
+                            <h3 class="card-title ">
+                                Users Table Detail
+                            </h3>
+                            <a href="/Admin/ManageUsers/Create" class="btn btn-success float-end">
+                               <i class="bi bi-plus-circle me-1"></i>Create
+                            </a>
+
+                        </div>
+                        <div class="card-body p-0">
+                            <table class="table table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>UserId</th>
+                                        <th>FirstName</th>
+                                        <th>LastName</th>
+                                        <th>Email</th>
+                                        <th>Address</th>
+                                        <th>City</th>
+                                        <th>Country</th>
+                                        <th>ZIP code</th>
+                                        <th>PasswordHash</th>
+                                        <th>Telephone</th>
+                                        <th>UserTypeId</th>
+                                        <th>CreatedAt</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var item in Model)
+                                    {
+                                        <tr class="align-middle">
+                                            <td>@item.UserId</td>
+                                            <td>@item.UserFirstName</td>
+                                            <td>@item.LastName</td>
+                                            <td>@item.Email</td>
+                                            <td>@item.Address</td>
+                                            <td>@item.City</td>
+                                            <td>@item.Country</td>
+                                            <td>@item.ZIPCode</td>
+                                            <td>@item.PasswordHash</td>
+                                            <td>@item.Telephone</td>
+                                            <td>@item.UserType.TypeName</td>
+                                            <td>@item.CreatedAt</td>
+                                            <td>
+                                                <a href="/Admin/ManageUsers/Edit/@item.UserId" class="btn btn-warning">
+                                                    <i class="bi bi-pencil-square me-1"></i> Edit
+                                                </a>
+                                                <a href="/Admin/ManageUsers/delete/@item.UserId" class="btn btn-danger">
+                                                    <i class="bi bi-trash me-1"></i>Delete
+                                                </a>
+                                            </td>
+                                        </tr>
+
+                                    }
+
+
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <!-- /.card -->
+                </div>
+                <!-- /.col -->
+            </div>
+        </div>
+    </div>
+    <!--end::App Content-->
+</main>

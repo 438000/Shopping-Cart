@@ -1,0 +1,23 @@
+﻿@model IEnumerable<shoppingcart.Data.ProductType>
+@{
+    ViewBag.Title = "Footercategories";
+    Layout = null;
+}
+
+<div class="col-md-3 col-xs-6">
+    <div class="footer">
+        <h3 class="footer-title">Categories</h3>
+        <ul class="footer-links">
+       
+           
+            @foreach (var item in Model)
+            {
+                <li><a href="~/productpage/list/@item.ProductTypeId">@item.TypeName</a></li>
+            }
+
+
+
+        </ul>
+    </div>
+</div>
+

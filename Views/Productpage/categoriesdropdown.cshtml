@@ -1,0 +1,23 @@
+﻿@model IEnumerable<shoppingcart.Data.ProductType>
+@{
+    ViewBag.Title = "categoriesdropdown";
+    Layout = null;
+}
+
+<div class="col-md-6">
+    <div class="header-search">
+        <form enctype="multipart/form-data" method="post" action="/Productpage/Search">
+            <select name="ProductTypeId" class="input-select">
+                <option value="0">All Categories</option>
+                @foreach (var item in Model)
+                {
+                    <option value="@item.ProductTypeId">@item.TypeName</option>
+                }
+
+                  </select>
+            <input name="Search" class="input" placeholder="Search here">
+            <button type="submit" class="search-btn">Search</button>
+        </form>
+    </div>
+</div>
+

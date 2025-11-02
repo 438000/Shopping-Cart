@@ -1,0 +1,763 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="packages\EntityFramework.6.5.1\build\EntityFramework.props" Condition="Exists('packages\EntityFramework.6.5.1\build\EntityFramework.props')" />
+  <Import Project="packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props" Condition="Exists('packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" />
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>
+    </ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{907DB41D-23A4-46BB-A4AC-42249AA48A82}</ProjectGuid>
+    <ProjectTypeGuids>{349c5851-65df-11da-9384-00065b846f21};{fae04ec0-301f-11d3-bf4b-00c04f79efbc}</ProjectTypeGuids>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>shoppingcart</RootNamespace>
+    <AssemblyName>shoppingcart</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <MvcBuildViews>false</MvcBuildViews>
+    <UseIISExpress>true</UseIISExpress>
+    <Use64BitIISExpress />
+    <IISExpressSSLPort>44362</IISExpressSSLPort>
+    <IISExpressAnonymousAuthentication />
+    <IISExpressWindowsAuthentication />
+    <IISExpressUseClassicPipelineMode />
+    <UseGlobalApplicationHostFile />
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>packages\EntityFramework.6.5.1\lib\net45\EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>packages\EntityFramework.6.5.1\lib\net45\EntityFramework.SqlServer.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.Security" />
+    <Reference Include="System.Web.DynamicData" />
+    <Reference Include="System.Web.Entity" />
+    <Reference Include="System.Web.ApplicationServices" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Web.Abstractions" />
+    <Reference Include="System.Web.Routing" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Web.Services" />
+    <Reference Include="System.EnterpriseServices" />
+    <Reference Include="Microsoft.Web.Infrastructure, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>packages\Microsoft.Web.Infrastructure.2.0.0\lib\net40\Microsoft.Web.Infrastructure.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Net.Http">
+    </Reference>
+    <Reference Include="System.Net.Http.WebRequest">
+    </Reference>
+    <Reference Include="System.Web.Helpers, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>packages\Microsoft.AspNet.WebPages.3.2.9\lib\net45\System.Web.Helpers.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Mvc, Version=5.2.9.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>packages\Microsoft.AspNet.Mvc.5.2.9\lib\net45\System.Web.Mvc.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Optimization">
+      <HintPath>packages\Microsoft.AspNet.Web.Optimization.1.1.3\lib\net40\System.Web.Optimization.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Razor, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>packages\Microsoft.AspNet.Razor.3.2.9\lib\net45\System.Web.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>packages\Microsoft.AspNet.WebPages.3.2.9\lib\net45\System.Web.WebPages.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages.Deployment, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>packages\Microsoft.AspNet.WebPages.3.2.9\lib\net45\System.Web.WebPages.Deployment.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages.Razor, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>packages\Microsoft.AspNet.WebPages.3.2.9\lib\net45\System.Web.WebPages.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json">
+      <HintPath>packages\Newtonsoft.Json.13.0.3\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="WebGrease">
+      <Private>True</Private>
+      <HintPath>packages\WebGrease.1.6.0\lib\WebGrease.dll</HintPath>
+    </Reference>
+    <Reference Include="Antlr3.Runtime">
+      <Private>True</Private>
+      <HintPath>packages\Antlr.3.5.0.2\lib\Antlr3.Runtime.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.CodeDom.Providers.DotNetCompilerPlatform">
+      <HintPath>packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\lib\net45\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="App_Start\BundleConfig.cs" />
+    <Compile Include="App_Start\FilterConfig.cs" />
+    <Compile Include="App_Start\RouteConfig.cs" />
+    <Compile Include="Areas\Admin\AdminAreaRegistration.cs" />
+    <Compile Include="Areas\Admin\Controllers\DashboardController.cs" />
+    <Compile Include="Areas\Admin\Controllers\ImageSliderController.cs" />
+    <Compile Include="Areas\Admin\Controllers\ManageOrdersController.cs" />
+    <Compile Include="Areas\Admin\Controllers\ManageProductController.cs" />
+    <Compile Include="Areas\Admin\Controllers\ManageUsersController.cs" />
+    <Compile Include="Areas\Admin\Controllers\ProductTypeController.cs" />
+    <Compile Include="Common\Cart.cs" />
+    <Compile Include="Controllers\checkoutController.cs" />
+    <Compile Include="Controllers\HomeController.cs" />
+    <Compile Include="Controllers\InformationController.cs" />
+    <Compile Include="Controllers\loginController.cs" />
+    <Compile Include="Controllers\ProductpageController.cs" />
+    <Compile Include="Controllers\ProductTypeMenuController.cs" />
+    <Compile Include="Controllers\SignupController.cs" />
+    <Compile Include="Data\CarouselImage.cs">
+      <DependentUpon>Model.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Data\ContactU.cs">
+      <DependentUpon>Model.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Data\Model.Context.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Model.Context.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Data\Model.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Model.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Data\Model.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Model.edmx</DependentUpon>
+    </Compile>
+    <Compile Include="Data\Order.cs">
+      <DependentUpon>Model.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Data\OrderItem.cs">
+      <DependentUpon>Model.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Data\Product.cs">
+      <DependentUpon>Model.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Data\ProductType.cs">
+      <DependentUpon>Model.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Data\Review.cs">
+      <DependentUpon>Model.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Data\Subscriber.cs">
+      <DependentUpon>Model.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Data\User.cs">
+      <DependentUpon>Model.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Data\UserType.cs">
+      <DependentUpon>Model.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Data\Wishlist.cs">
+      <DependentUpon>Model.tt</DependentUpon>
+    </Compile>
+    <Compile Include="filter\SessionAuthFilter.cs" />
+    <Compile Include="Global.asax.cs">
+      <DependentUpon>Global.asax</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Content\AdminLTE\dist\assets\img\AdminLTEFullLogo.png" />
+    <Content Include="Content\AdminLTE\dist\assets\img\AdminLTELogo.png" />
+    <Content Include="Content\AdminLTE\dist\assets\img\avatar.png" />
+    <Content Include="Content\AdminLTE\dist\assets\img\avatar2.png" />
+    <Content Include="Content\AdminLTE\dist\assets\img\avatar3.png" />
+    <Content Include="Content\AdminLTE\dist\assets\img\avatar4.png" />
+    <Content Include="Content\AdminLTE\dist\assets\img\avatar5.png" />
+    <Content Include="Content\AdminLTE\dist\assets\img\boxed-bg.jpg" />
+    <Content Include="Content\AdminLTE\dist\assets\img\boxed-bg.png" />
+    <Content Include="Content\AdminLTE\dist\assets\img\credit\american-express.png" />
+    <Content Include="Content\AdminLTE\dist\assets\img\credit\cirrus.png" />
+    <Content Include="Content\AdminLTE\dist\assets\img\credit\mastercard.png" />
+    <Content Include="Content\AdminLTE\dist\assets\img\credit\paypal.png" />
+    <Content Include="Content\AdminLTE\dist\assets\img\credit\paypal2.png" />
+    <Content Include="Content\AdminLTE\dist\assets\img\credit\visa.png" />
+    <Content Include="Content\AdminLTE\dist\assets\img\default-150x150.png" />
+    <Content Include="Content\AdminLTE\dist\assets\img\icons.png" />
+    <Content Include="Content\AdminLTE\dist\assets\img\photo1.png" />
+    <Content Include="Content\AdminLTE\dist\assets\img\photo2.png" />
+    <Content Include="Content\AdminLTE\dist\assets\img\photo3.jpg" />
+    <Content Include="Content\AdminLTE\dist\assets\img\photo4.jpg" />
+    <Content Include="Content\AdminLTE\dist\assets\img\prod-1.jpg" />
+    <Content Include="Content\AdminLTE\dist\assets\img\prod-2.jpg" />
+    <Content Include="Content\AdminLTE\dist\assets\img\prod-3.jpg" />
+    <Content Include="Content\AdminLTE\dist\assets\img\prod-4.jpg" />
+    <Content Include="Content\AdminLTE\dist\assets\img\prod-5.jpg" />
+    <Content Include="Content\AdminLTE\dist\assets\img\user1-128x128.jpg" />
+    <Content Include="Content\AdminLTE\dist\assets\img\user2-160x160.jpg" />
+    <Content Include="Content\AdminLTE\dist\assets\img\user3-128x128.jpg" />
+    <Content Include="Content\AdminLTE\dist\assets\img\user4-128x128.jpg" />
+    <Content Include="Content\AdminLTE\dist\assets\img\user5-128x128.jpg" />
+    <Content Include="Content\AdminLTE\dist\assets\img\user6-128x128.jpg" />
+    <Content Include="Content\AdminLTE\dist\assets\img\user7-128x128.jpg" />
+    <Content Include="Content\AdminLTE\dist\assets\img\user8-128x128.jpg" />
+    <Content Include="Content\AdminLTE\dist\css\adminlte.css" />
+    <Content Include="Content\AdminLTE\dist\css\adminlte.min.css" />
+    <Content Include="Content\AdminLTE\dist\css\adminlte.rtl.css" />
+    <Content Include="Content\AdminLTE\dist\css\adminlte.rtl.min.css" />
+    <Content Include="Content\AdminLTE\dist\docs\browser-support.html" />
+    <Content Include="Content\AdminLTE\dist\docs\color-mode.html" />
+    <Content Include="Content\AdminLTE\dist\docs\components\main-header.html" />
+    <Content Include="Content\AdminLTE\dist\docs\components\main-sidebar.html" />
+    <Content Include="Content\AdminLTE\dist\docs\faq.html" />
+    <Content Include="Content\AdminLTE\dist\docs\how-to-contribute.html" />
+    <Content Include="Content\AdminLTE\dist\docs\introduction.html" />
+    <Content Include="Content\AdminLTE\dist\docs\javascript\treeview.html" />
+    <Content Include="Content\AdminLTE\dist\docs\layout.html" />
+    <Content Include="Content\AdminLTE\dist\docs\license.html" />
+    <Content Include="Content\AdminLTE\dist\examples\lockscreen.html" />
+    <Content Include="Content\AdminLTE\dist\examples\login-v2.html" />
+    <Content Include="Content\AdminLTE\dist\examples\login.html" />
+    <Content Include="Content\AdminLTE\dist\examples\register-v2.html" />
+    <Content Include="Content\AdminLTE\dist\examples\register.html" />
+    <Content Include="Content\AdminLTE\dist\forms\general.html" />
+    <Content Include="Content\AdminLTE\dist\generate\theme.html" />
+    <Content Include="Content\AdminLTE\dist\index.html" />
+    <Content Include="Content\AdminLTE\dist\index2.html" />
+    <Content Include="Content\AdminLTE\dist\index3.html" />
+    <Content Include="Content\AdminLTE\dist\js\adminlte.js" />
+    <Content Include="Content\AdminLTE\dist\js\adminlte.min.js" />
+    <Content Include="Content\AdminLTE\dist\layout\collapsed-sidebar.html" />
+    <Content Include="Content\AdminLTE\dist\layout\fixed-complete.html" />
+    <Content Include="Content\AdminLTE\dist\layout\fixed-footer.html" />
+    <Content Include="Content\AdminLTE\dist\layout\fixed-header.html" />
+    <Content Include="Content\AdminLTE\dist\layout\fixed-sidebar.html" />
+    <Content Include="Content\AdminLTE\dist\layout\layout-custom-area.html" />
+    <Content Include="Content\AdminLTE\dist\layout\layout-rtl.html" />
+    <Content Include="Content\AdminLTE\dist\layout\logo-switch.html" />
+    <Content Include="Content\AdminLTE\dist\layout\sidebar-mini.html" />
+    <Content Include="Content\AdminLTE\dist\layout\unfixed-sidebar.html" />
+    <Content Include="Content\AdminLTE\dist\tables\simple.html" />
+    <Content Include="Content\AdminLTE\dist\UI\general.html" />
+    <Content Include="Content\AdminLTE\dist\UI\icons.html" />
+    <Content Include="Content\AdminLTE\dist\UI\timeline.html" />
+    <Content Include="Content\AdminLTE\dist\widgets\cards.html" />
+    <Content Include="Content\AdminLTE\dist\widgets\info-box.html" />
+    <Content Include="Content\AdminLTE\dist\widgets\small-box.html" />
+    <Content Include="Content\AdminLTE\eslint.config.js" />
+    <Content Include="Content\AdminLTE\index.html" />
+    <Content Include="Content\AdminLTE\src\assets\img\AdminLTEFullLogo.png" />
+    <Content Include="Content\AdminLTE\src\assets\img\AdminLTELogo.png" />
+    <Content Include="Content\AdminLTE\src\assets\img\avatar.png" />
+    <Content Include="Content\AdminLTE\src\assets\img\avatar2.png" />
+    <Content Include="Content\AdminLTE\src\assets\img\avatar3.png" />
+    <Content Include="Content\AdminLTE\src\assets\img\avatar4.png" />
+    <Content Include="Content\AdminLTE\src\assets\img\avatar5.png" />
+    <Content Include="Content\AdminLTE\src\assets\img\boxed-bg.jpg" />
+    <Content Include="Content\AdminLTE\src\assets\img\boxed-bg.png" />
+    <Content Include="Content\AdminLTE\src\assets\img\credit\american-express.png" />
+    <Content Include="Content\AdminLTE\src\assets\img\credit\cirrus.png" />
+    <Content Include="Content\AdminLTE\src\assets\img\credit\mastercard.png" />
+    <Content Include="Content\AdminLTE\src\assets\img\credit\paypal.png" />
+    <Content Include="Content\AdminLTE\src\assets\img\credit\paypal2.png" />
+    <Content Include="Content\AdminLTE\src\assets\img\credit\visa.png" />
+    <Content Include="Content\AdminLTE\src\assets\img\default-150x150.png" />
+    <Content Include="Content\AdminLTE\src\assets\img\icons.png" />
+    <Content Include="Content\AdminLTE\src\assets\img\photo1.png" />
+    <Content Include="Content\AdminLTE\src\assets\img\photo2.png" />
+    <Content Include="Content\AdminLTE\src\assets\img\photo3.jpg" />
+    <Content Include="Content\AdminLTE\src\assets\img\photo4.jpg" />
+    <Content Include="Content\AdminLTE\src\assets\img\prod-1.jpg" />
+    <Content Include="Content\AdminLTE\src\assets\img\prod-2.jpg" />
+    <Content Include="Content\AdminLTE\src\assets\img\prod-3.jpg" />
+    <Content Include="Content\AdminLTE\src\assets\img\prod-4.jpg" />
+    <Content Include="Content\AdminLTE\src\assets\img\prod-5.jpg" />
+    <Content Include="Content\AdminLTE\src\assets\img\user1-128x128.jpg" />
+    <Content Include="Content\AdminLTE\src\assets\img\user2-160x160.jpg" />
+    <Content Include="Content\AdminLTE\src\assets\img\user3-128x128.jpg" />
+    <Content Include="Content\AdminLTE\src\assets\img\user4-128x128.jpg" />
+    <Content Include="Content\AdminLTE\src\assets\img\user5-128x128.jpg" />
+    <Content Include="Content\AdminLTE\src\assets\img\user6-128x128.jpg" />
+    <Content Include="Content\AdminLTE\src\assets\img\user7-128x128.jpg" />
+    <Content Include="Content\AdminLTE\src\assets\img\user8-128x128.jpg" />
+    <Content Include="Content\AdminLTE\src\config\assets.config.mjs" />
+    <Content Include="Content\AdminLTE\src\config\astro.config.mjs" />
+    <Content Include="Content\AdminLTE\src\config\postcss.config.mjs" />
+    <Content Include="Content\AdminLTE\src\config\rollup.config.js" />
+    <Content Include="Content\AdminLTE\src\html\.prettierrc.js" />
+    <Content Include="Content\AdminLTE\src\html\public\assets\img\AdminLTEFullLogo.png" />
+    <Content Include="Content\AdminLTE\src\html\public\assets\img\AdminLTELogo.png" />
+    <Content Include="Content\AdminLTE\src\html\public\assets\img\avatar.png" />
+    <Content Include="Content\AdminLTE\src\html\public\assets\img\avatar2.png" />
+    <Content Include="Content\AdminLTE\src\html\public\assets\img\avatar3.png" />
+    <Content Include="Content\AdminLTE\src\html\public\assets\img\avatar4.png" />
+    <Content Include="Content\AdminLTE\src\html\public\assets\img\avatar5.png" />
+    <Content Include="Content\AdminLTE\src\html\public\assets\img\boxed-bg.jpg" />
+    <Content Include="Content\AdminLTE\src\html\public\assets\img\boxed-bg.png" />
+    <Content Include="Content\AdminLTE\src\html\public\assets\img\credit\american-express.png" />
+    <Content Include="Content\AdminLTE\src\html\public\assets\img\credit\cirrus.png" />
+    <Content Include="Content\AdminLTE\src\html\public\assets\img\credit\mastercard.png" />
+    <Content Include="Content\AdminLTE\src\html\public\assets\img\credit\paypal.png" />
+    <Content Include="Content\AdminLTE\src\html\public\assets\img\credit\paypal2.png" />
+    <Content Include="Content\AdminLTE\src\html\public\assets\img\credit\visa.png" />
+    <Content Include="Content\AdminLTE\src\html\public\assets\img\default-150x150.png" />
+    <Content Include="Content\AdminLTE\src\html\public\assets\img\icons.png" />
+    <Content Include="Content\AdminLTE\src\html\public\assets\img\photo1.png" />
+    <Content Include="Content\AdminLTE\src\html\public\assets\img\photo2.png" />
+    <Content Include="Content\AdminLTE\src\html\public\assets\img\photo3.jpg" />
+    <Content Include="Content\AdminLTE\src\html\public\assets\img\photo4.jpg" />
+    <Content Include="Content\AdminLTE\src\html\public\assets\img\prod-1.jpg" />
+    <Content Include="Content\AdminLTE\src\html\public\assets\img\prod-2.jpg" />
+    <Content Include="Content\AdminLTE\src\html\public\assets\img\prod-3.jpg" />
+    <Content Include="Content\AdminLTE\src\html\public\assets\img\prod-4.jpg" />
+    <Content Include="Content\AdminLTE\src\html\public\assets\img\prod-5.jpg" />
+    <Content Include="Content\AdminLTE\src\html\public\assets\img\user1-128x128.jpg" />
+    <Content Include="Content\AdminLTE\src\html\public\assets\img\user2-160x160.jpg" />
+    <Content Include="Content\AdminLTE\src\html\public\assets\img\user3-128x128.jpg" />
+    <Content Include="Content\AdminLTE\src\html\public\assets\img\user4-128x128.jpg" />
+    <Content Include="Content\AdminLTE\src\html\public\assets\img\user5-128x128.jpg" />
+    <Content Include="Content\AdminLTE\src\html\public\assets\img\user6-128x128.jpg" />
+    <Content Include="Content\AdminLTE\src\html\public\assets\img\user7-128x128.jpg" />
+    <Content Include="Content\AdminLTE\src\html\public\assets\img\user8-128x128.jpg" />
+    <Content Include="Content\AdminLTE\src\html\public\css\adminlte.css" />
+    <Content Include="Content\AdminLTE\src\html\public\css\adminlte.min.css" />
+    <Content Include="Content\AdminLTE\src\html\public\css\adminlte.rtl.css" />
+    <Content Include="Content\AdminLTE\src\html\public\css\adminlte.rtl.min.css" />
+    <Content Include="Content\AdminLTE\src\html\public\js\adminlte.js" />
+    <Content Include="Content\AdminLTE\src\html\public\js\adminlte.min.js" />
+    <Content Include="Content\AdminLTE\src\utils\index.js" />
+    <Content Include="Content\bootstrap-grid.css" />
+    <Content Include="Content\bootstrap-grid.min.css" />
+    <Content Include="Content\bootstrap-grid.rtl.css" />
+    <Content Include="Content\bootstrap-grid.rtl.min.css" />
+    <Content Include="Content\bootstrap-reboot.css" />
+    <Content Include="Content\bootstrap-reboot.min.css" />
+    <Content Include="Content\bootstrap-reboot.rtl.css" />
+    <Content Include="Content\bootstrap-reboot.rtl.min.css" />
+    <Content Include="Content\bootstrap-utilities.css" />
+    <Content Include="Content\bootstrap-utilities.min.css" />
+    <Content Include="Content\bootstrap-utilities.rtl.css" />
+    <Content Include="Content\bootstrap-utilities.rtl.min.css" />
+    <Content Include="Content\bootstrap.css" />
+    <Content Include="Content\bootstrap.min.css" />
+    <Content Include="Content\bootstrap.rtl.css" />
+    <Content Include="Content\bootstrap.rtl.min.css" />
+    <Content Include="Content\frontend\blank.html" />
+    <Content Include="Content\frontend\checkout.html" />
+    <Content Include="Content\frontend\css\bootstrap.min.css" />
+    <Content Include="Content\frontend\css\font-awesome.min.css" />
+    <Content Include="Content\frontend\css\login.css" />
+    <Content Include="Content\frontend\css\nouislider.min.css" />
+    <Content Include="Content\frontend\css\signup.css" />
+    <Content Include="Content\frontend\css\slick-theme.css" />
+    <Content Include="Content\frontend\css\slick.css" />
+    <Content Include="Content\frontend\css\style.css" />
+    <Content Include="Content\frontend\fonts\fontawesome-webfont.svg" />
+    <Content Include="Content\frontend\fonts\slick.svg" />
+    <Content Include="Content\frontend\img\book2image.jfif" />
+    <Content Include="Content\frontend\img\bookimage.jfif" />
+    <Content Include="Content\frontend\img\bookimage1.jfif" />
+    <Content Include="Content\frontend\img\gadgetsimage.jfif" />
+    <Content Include="Content\frontend\img\hotdeal.png" />
+    <Content Include="Content\frontend\img\logo.png" />
+    <Content Include="Content\frontend\img\notebook.jfif" />
+    <Content Include="Content\frontend\img\notebook1.jfif" />
+    <Content Include="Content\frontend\img\notepack image.jfif" />
+    <Content Include="Content\frontend\img\peer e kamil.jfif" />
+    <Content Include="Content\frontend\img\product01.png" />
+    <Content Include="Content\frontend\img\product02.png" />
+    <Content Include="Content\frontend\img\product03.png" />
+    <Content Include="Content\frontend\img\product04.png" />
+    <Content Include="Content\frontend\img\product05.png" />
+    <Content Include="Content\frontend\img\product06.png" />
+    <Content Include="Content\frontend\img\product07.png" />
+    <Content Include="Content\frontend\img\product08.png" />
+    <Content Include="Content\frontend\img\product09.png" />
+    <Content Include="Content\frontend\img\shop01.png" />
+    <Content Include="Content\frontend\img\shop02.png" />
+    <Content Include="Content\frontend\img\shop03.png" />
+    <Content Include="Content\frontend\img\stationaryimage.jfif" />
+    <Content Include="Content\frontend\img\stationaryimage1.jfif" />
+    <Content Include="Content\frontend\img\stationaryimage2.jfif" />
+    <Content Include="Content\frontend\img\The Great Gatsby 1.jfif" />
+    <Content Include="Content\frontend\index.html" />
+    <Content Include="Content\frontend\js\bootstrap.min.js" />
+    <Content Include="Content\frontend\js\jquery.min.js" />
+    <Content Include="Content\frontend\js\jquery.zoom.min.js" />
+    <Content Include="Content\frontend\js\main.js" />
+    <Content Include="Content\frontend\js\nouislider.min.js" />
+    <Content Include="Content\frontend\js\slick.min.js" />
+    <Content Include="Content\frontend\product.html" />
+    <Content Include="Content\frontend\screenshot\Checkout.png" />
+    <Content Include="Content\frontend\screenshot\Index.png" />
+    <Content Include="Content\frontend\screenshot\Product.png" />
+    <Content Include="Content\frontend\screenshot\Regular.png" />
+    <Content Include="Content\frontend\screenshot\Store.png" />
+    <Content Include="Content\frontend\store.html" />
+    <Content Include="Data\Model.Context.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>Model.edmx</DependentUpon>
+      <LastGenOutput>Model.Context.cs</LastGenOutput>
+    </Content>
+    <Content Include="Data\Model.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>Model.edmx</DependentUpon>
+      <LastGenOutput>Model.cs</LastGenOutput>
+    </Content>
+    <Content Include="db\db.sql" />
+    <Content Include="favicon.ico" />
+    <Content Include="Global.asax" />
+    <Content Include="Content\Site.css" />
+    <Content Include="Scripts\bootstrap.bundle.js" />
+    <Content Include="Scripts\bootstrap.bundle.min.js" />
+    <Content Include="Scripts\bootstrap.esm.js" />
+    <Content Include="Scripts\bootstrap.esm.min.js" />
+    <Content Include="Scripts\bootstrap.js" />
+    <Content Include="Scripts\bootstrap.min.js" />
+    <Content Include="Content\AdminLTE\.browserslistrc" />
+    <Content Include="Content\AdminLTE\.bundlewatch.config.json" />
+    <Content Include="Content\AdminLTE\.editorconfig" />
+    <Content Include="Content\AdminLTE\.eslintignore" />
+    <Content Include="Content\AdminLTE\.eslintrc.json" />
+    <Content Include="Content\AdminLTE\.gitattributes" />
+    <Content Include="Content\AdminLTE\.github\codeql\codeql-config.yml" />
+    <Content Include="Content\AdminLTE\.github\CONTRIBUTING.md" />
+    <Content Include="Content\AdminLTE\.github\dependabot.yml" />
+    <Content Include="Content\AdminLTE\.github\FUNDING.yml" />
+    <Content Include="Content\AdminLTE\.github\ISSUE_TEMPLATE\bug-report-for-adminlte-v3.1-x.md" />
+    <Content Include="Content\AdminLTE\.github\ISSUE_TEMPLATE\feature-request-for-adminlte-v4-x.md" />
+    <Content Include="Content\AdminLTE\.github\workflows\bundlewatch.yml" />
+    <Content Include="Content\AdminLTE\.github\workflows\codeql.yml" />
+    <Content Include="Content\AdminLTE\.github\workflows\docs.yml" />
+    <Content Include="Content\AdminLTE\.github\workflows\lint.yml" />
+    <Content Include="Content\AdminLTE\.github\workflows\node-sass.yml" />
+    <Content Include="Content\AdminLTE\.github\workflows\release.yml" />
+    <Content Include="Content\AdminLTE\.gitignore" />
+    <Content Include="Content\AdminLTE\.gitpod.yml" />
+    <Content Include="Content\AdminLTE\.lgtm.yml" />
+    <Content Include="Content\AdminLTE\.npmignore" />
+    <Content Include="Content\AdminLTE\.prettierrc" />
+    <Content Include="Content\AdminLTE\.stylelintignore" />
+    <Content Include="Content\AdminLTE\.stylelintrc.json" />
+    <Content Include="Content\AdminLTE\ACCESSIBILITY-COMPLIANCE.md" />
+    <Content Include="Content\AdminLTE\CHANGELOG.md" />
+    <Content Include="Content\AdminLTE\CODE_OF_CONDUCT.md" />
+    <Content Include="Content\AdminLTE\composer.json" />
+    <Content Include="Content\AdminLTE\dist\css\adminlte.css.map" />
+    <Content Include="Content\AdminLTE\dist\css\adminlte.min.css.map" />
+    <Content Include="Content\AdminLTE\dist\css\adminlte.rtl.css.map" />
+    <Content Include="Content\AdminLTE\dist\css\adminlte.rtl.min.css.map" />
+    <Content Include="Content\AdminLTE\dist\js\adminlte.js.map" />
+    <Content Include="Content\AdminLTE\dist\js\adminlte.min.js.map" />
+    <Content Include="Content\AdminLTE\LICENSE" />
+    <Content Include="Content\AdminLTE\package-lock.json" />
+    <Content Include="Content\AdminLTE\package.json" />
+    <Content Include="Content\AdminLTE\README 2.md" />
+    <Content Include="Content\AdminLTE\README.md" />
+    <Content Include="Content\AdminLTE\src\html\.eslintrc.json" />
+    <Content Include="Content\AdminLTE\src\html\.tsconfig.json" />
+    <Content Include="Content\AdminLTE\src\html\components\dashboard\_footer.astro" />
+    <Content Include="Content\AdminLTE\src\html\components\dashboard\_sidenav.astro" />
+    <Content Include="Content\AdminLTE\src\html\components\dashboard\_topbar.astro" />
+    <Content Include="Content\AdminLTE\src\html\components\docs\browser-support.mdx" />
+    <Content Include="Content\AdminLTE\src\html\components\docs\color-mode.mdx" />
+    <Content Include="Content\AdminLTE\src\html\components\docs\components\main-header.mdx" />
+    <Content Include="Content\AdminLTE\src\html\components\docs\components\main-sidebar.mdx" />
+    <Content Include="Content\AdminLTE\src\html\components\docs\faq.mdx" />
+    <Content Include="Content\AdminLTE\src\html\components\docs\how-to-contribute.mdx" />
+    <Content Include="Content\AdminLTE\src\html\components\docs\introduction.mdx" />
+    <Content Include="Content\AdminLTE\src\html\components\docs\license.mdx" />
+    <Content Include="Content\AdminLTE\src\html\components\javascript\treeview.mdx" />
+    <Content Include="Content\AdminLTE\src\html\components\_head.astro" />
+    <Content Include="Content\AdminLTE\src\html\components\_scripts.astro" />
+    <Content Include="Content\AdminLTE\src\html\pages\docs\browser-support.astro" />
+    <Content Include="Content\AdminLTE\src\html\pages\docs\color-mode.astro" />
+    <Content Include="Content\AdminLTE\src\html\pages\docs\components\main-header.astro" />
+    <Content Include="Content\AdminLTE\src\html\pages\docs\components\main-sidebar.astro" />
+    <Content Include="Content\AdminLTE\src\html\pages\docs\faq.astro" />
+    <Content Include="Content\AdminLTE\src\html\pages\docs\how-to-contribute.astro" />
+    <Content Include="Content\AdminLTE\src\html\pages\docs\introduction.astro" />
+    <Content Include="Content\AdminLTE\src\html\pages\docs\javascript\treeview.astro" />
+    <Content Include="Content\AdminLTE\src\html\pages\docs\layout.astro" />
+    <Content Include="Content\AdminLTE\src\html\pages\docs\license.astro" />
+    <Content Include="Content\AdminLTE\src\html\pages\examples\lockscreen.astro" />
+    <Content Include="Content\AdminLTE\src\html\pages\examples\login-v2.astro" />
+    <Content Include="Content\AdminLTE\src\html\pages\examples\login.astro" />
+    <Content Include="Content\AdminLTE\src\html\pages\examples\register-v2.astro" />
+    <Content Include="Content\AdminLTE\src\html\pages\examples\register.astro" />
+    <Content Include="Content\AdminLTE\src\html\pages\forms\general.astro" />
+    <Content Include="Content\AdminLTE\src\html\pages\generate\theme.astro" />
+    <Content Include="Content\AdminLTE\src\html\pages\index.astro" />
+    <Content Include="Content\AdminLTE\src\html\pages\index2.astro" />
+    <Content Include="Content\AdminLTE\src\html\pages\index3.astro" />
+    <Content Include="Content\AdminLTE\src\html\pages\layout\collapsed-sidebar.astro" />
+    <Content Include="Content\AdminLTE\src\html\pages\layout\fixed-complete.astro" />
+    <Content Include="Content\AdminLTE\src\html\pages\layout\fixed-footer.astro" />
+    <Content Include="Content\AdminLTE\src\html\pages\layout\fixed-header.astro" />
+    <Content Include="Content\AdminLTE\src\html\pages\layout\fixed-sidebar.astro" />
+    <Content Include="Content\AdminLTE\src\html\pages\layout\layout-custom-area.astro" />
+    <Content Include="Content\AdminLTE\src\html\pages\layout\layout-rtl.astro" />
+    <Content Include="Content\AdminLTE\src\html\pages\layout\logo-switch.astro" />
+    <Content Include="Content\AdminLTE\src\html\pages\layout\sidebar-mini.astro" />
+    <Content Include="Content\AdminLTE\src\html\pages\layout\unfixed-sidebar.astro" />
+    <Content Include="Content\AdminLTE\src\html\pages\tables\simple.astro" />
+    <Content Include="Content\AdminLTE\src\html\pages\UI\general.astro" />
+    <Content Include="Content\AdminLTE\src\html\pages\UI\icons.astro" />
+    <Content Include="Content\AdminLTE\src\html\pages\UI\timeline.astro" />
+    <Content Include="Content\AdminLTE\src\html\pages\widgets\cards.astro" />
+    <Content Include="Content\AdminLTE\src\html\pages\widgets\info-box.astro" />
+    <Content Include="Content\AdminLTE\src\html\pages\widgets\small-box.astro" />
+    <Content Include="Content\AdminLTE\src\html\public\css\adminlte.css.map" />
+    <Content Include="Content\AdminLTE\src\html\public\css\adminlte.min.css.map" />
+    <Content Include="Content\AdminLTE\src\html\public\css\adminlte.rtl.css.map" />
+    <Content Include="Content\AdminLTE\src\html\public\css\adminlte.rtl.min.css.map" />
+    <Content Include="Content\AdminLTE\src\html\public\js\adminlte.js.map" />
+    <Content Include="Content\AdminLTE\src\html\public\js\adminlte.min.js.map" />
+    <Content Include="Content\AdminLTE\src\scss\adminlte.scss" />
+    <Content Include="Content\AdminLTE\src\scss\mixins\_animations.scss" />
+    <Content Include="Content\AdminLTE\src\scss\mixins\_scrollbar.scss" />
+    <Content Include="Content\AdminLTE\src\scss\pages\_lockscreen.scss" />
+    <Content Include="Content\AdminLTE\src\scss\pages\_login_and_register.scss" />
+    <Content Include="Content\AdminLTE\src\scss\parts\_components.scss" />
+    <Content Include="Content\AdminLTE\src\scss\parts\_core.scss" />
+    <Content Include="Content\AdminLTE\src\scss\parts\_extra-components.scss" />
+    <Content Include="Content\AdminLTE\src\scss\parts\_miscellaneous.scss" />
+    <Content Include="Content\AdminLTE\src\scss\parts\_pages.scss" />
+    <Content Include="Content\AdminLTE\src\scss\_accessibility.scss" />
+    <Content Include="Content\AdminLTE\src\scss\_app-content.scss" />
+    <Content Include="Content\AdminLTE\src\scss\_app-footer.scss" />
+    <Content Include="Content\AdminLTE\src\scss\_app-header.scss" />
+    <Content Include="Content\AdminLTE\src\scss\_app-main.scss" />
+    <Content Include="Content\AdminLTE\src\scss\_app-sidebar.scss" />
+    <Content Include="Content\AdminLTE\src\scss\_app-wrapper.scss" />
+    <Content Include="Content\AdminLTE\src\scss\_bootstrap-variables.scss" />
+    <Content Include="Content\AdminLTE\src\scss\_callouts.scss" />
+    <Content Include="Content\AdminLTE\src\scss\_cards.scss" />
+    <Content Include="Content\AdminLTE\src\scss\_compact-mode.scss" />
+    <Content Include="Content\AdminLTE\src\scss\_direct-chat.scss" />
+    <Content Include="Content\AdminLTE\src\scss\_docs.scss" />
+    <Content Include="Content\AdminLTE\src\scss\_dropdown.scss" />
+    <Content Include="Content\AdminLTE\src\scss\_info-box.scss" />
+    <Content Include="Content\AdminLTE\src\scss\_miscellaneous.scss" />
+    <Content Include="Content\AdminLTE\src\scss\_mixins.scss" />
+    <Content Include="Content\AdminLTE\src\scss\_progress-bars.scss" />
+    <Content Include="Content\AdminLTE\src\scss\_root.scss" />
+    <Content Include="Content\AdminLTE\src\scss\_small-box.scss" />
+    <Content Include="Content\AdminLTE\src\scss\_table.scss" />
+    <Content Include="Content\AdminLTE\src\scss\_timeline.scss" />
+    <Content Include="Content\AdminLTE\src\scss\_toasts.scss" />
+    <Content Include="Content\AdminLTE\src\scss\_variables-dark.scss" />
+    <Content Include="Content\AdminLTE\src\scss\_variables.scss" />
+    <Content Include="Content\AdminLTE\tsconfig.json" />
+    <Content Include="Areas\Admin\Views\web.config" />
+    <Content Include="Areas\Admin\Views\_ViewStart.cshtml" />
+    <Content Include="Areas\Admin\Views\Shared\_Layout.cshtml" />
+    <Content Include="Areas\Admin\Views\Dashboard\Index.cshtml" />
+    <Content Include="Areas\Admin\Views\ImageSlider\Index.cshtml" />
+    <Content Include="Areas\Admin\Views\ManageOrders\Index.cshtml" />
+    <Content Include="Areas\Admin\Views\ManageProduct\Index.cshtml" />
+    <Content Include="Areas\Admin\Views\ManageUsers\Index.cshtml" />
+    <Content Include="Areas\Admin\Views\ProductType\Index.cshtml" />
+    <Content Include="Areas\Admin\Views\ImageSlider\Create.cshtml" />
+    <Content Include="Areas\Admin\Views\ImageSlider\Edit.cshtml" />
+    <Content Include="Areas\Admin\Views\ManageProduct\Create.cshtml" />
+    <Content Include="Areas\Admin\Views\ManageProduct\Edit.cshtml" />
+    <Content Include="Areas\Admin\Views\ManageUsers\Create.cshtml" />
+    <Content Include="Areas\Admin\Views\ManageUsers\Edit.cshtml" />
+    <Content Include="Areas\Admin\Views\ProductType\Create.cshtml" />
+    <Content Include="Areas\Admin\Views\ProductType\Edit.cshtml" />
+    <Content Include="Content\frontend\.gitattributes" />
+    <Content Include="Content\frontend\fonts\fontawesome-webfont.eot" />
+    <Content Include="Content\frontend\fonts\fontawesome-webfont.ttf" />
+    <Content Include="Content\frontend\fonts\fontawesome-webfont.woff" />
+    <Content Include="Content\frontend\fonts\fontawesome-webfont.woff2" />
+    <Content Include="Content\frontend\fonts\FontAwesome.otf" />
+    <Content Include="Content\frontend\fonts\slick.eot" />
+    <Content Include="Content\frontend\fonts\slick.ttf" />
+    <Content Include="Content\frontend\fonts\slick.woff" />
+    <Content Include="Content\frontend\README.md" />
+    <Content Include="Areas\Admin\Views\ManageOrders\OrderInvoice.cshtml" />
+    <EntityDeploy Include="Data\Model.edmx">
+      <Generator>EntityModelCodeGenerator</Generator>
+      <LastGenOutput>Model.Designer.cs</LastGenOutput>
+    </EntityDeploy>
+    <Content Include="Data\Model.edmx.diagram">
+      <DependentUpon>Model.edmx</DependentUpon>
+    </Content>
+    <None Include="Scripts\jquery-3.7.0.intellisense.js" />
+    <Content Include="Scripts\jquery-3.7.0.js" />
+    <Content Include="Scripts\jquery-3.7.0.min.js" />
+    <Content Include="Scripts\jquery-3.7.0.slim.js" />
+    <Content Include="Scripts\jquery-3.7.0.slim.min.js" />
+    <None Include="Scripts\jquery.validate-vsdoc.js" />
+    <Content Include="Scripts\jquery.validate.js" />
+    <Content Include="Scripts\jquery.validate.min.js" />
+    <Content Include="Scripts\jquery.validate.unobtrusive.js" />
+    <Content Include="Scripts\jquery.validate.unobtrusive.min.js" />
+    <Content Include="Scripts\modernizr-2.8.3.js" />
+    <Content Include="Web.config" />
+    <Content Include="Web.Debug.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </Content>
+    <Content Include="Web.Release.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </Content>
+    <Content Include="Views\Web.config" />
+    <Content Include="Views\_ViewStart.cshtml" />
+    <Content Include="Views\Shared\Error.cshtml" />
+    <Content Include="Views\Shared\_Layout.cshtml" />
+    <Content Include="Views\Home\About.cshtml" />
+    <Content Include="Views\Home\Contact.cshtml" />
+    <Content Include="Views\Home\Index.cshtml" />
+    <Content Include="Views\Productpage\Index.cshtml" />
+    <Content Include="Views\login\Index.cshtml" />
+    <Content Include="Views\Signup\Index.cshtml" />
+    <Content Include="Views\ProductTypeMenu\Index.cshtml" />
+    <Content Include="Views\ProductTypeMenu\homeproducttype.cshtml" />
+    <Content Include="Views\Productpage\productwidget.cshtml" />
+    <Content Include="Views\Productpage\detail.cshtml" />
+    <Content Include="Views\Productpage\relatedproducts.cshtml" />
+    <Content Include="Views\ProductTypeMenu\Footercategories.cshtml" />
+    <Content Include="Views\Productpage\List.cshtml" />
+    <Content Include="Views\Productpage\categoriesdropdown.cshtml" />
+    <Content Include="Views\checkout\Index.cshtml" />
+    <Content Include="Views\checkout\wishlist.cshtml" />
+    <Content Include="Views\checkout\Checkoutpage.cshtml" />
+    <Content Include="Views\checkout\Thanks.cshtml" />
+    <Content Include="Views\Productpage\Reviews.cshtml" />
+    <Content Include="Views\Information\AboutUs.cshtml" />
+    <Content Include="Views\Information\ContactUs.cshtml" />
+    <Content Include="Views\Information\PrivacyPolicy.cshtml" />
+    <Content Include="Views\Information\OrdersandReturns.cshtml" />
+    <Content Include="Views\Information\TermsandConditions.cshtml" />
+    <Content Include="Views\Information\Help.cshtml" />
+    <Content Include="Views\Information\TrackOrder.cshtml" />
+    <Content Include="Views\Information\Subscriber.cshtml" />
+    <Content Include="Views\Productpage\search.cshtml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="App_Data\" />
+    <Folder Include="Areas\Admin\Data\" />
+    <Folder Include="Models\" />
+    <Folder Include="model_db\" />
+    <Folder Include="uploads\products\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Content\bootstrap.rtl.min.css.map" />
+    <Content Include="Content\bootstrap.rtl.css.map" />
+    <Content Include="Content\bootstrap.min.css.map" />
+    <Content Include="Content\bootstrap.css.map" />
+    <Content Include="Content\bootstrap-utilities.rtl.min.css.map" />
+    <Content Include="Content\bootstrap-utilities.rtl.css.map" />
+    <Content Include="Content\bootstrap-utilities.min.css.map" />
+    <Content Include="Content\bootstrap-utilities.css.map" />
+    <Content Include="Content\bootstrap-reboot.rtl.min.css.map" />
+    <Content Include="Content\bootstrap-reboot.rtl.css.map" />
+    <Content Include="Content\bootstrap-reboot.min.css.map" />
+    <Content Include="Content\bootstrap-reboot.css.map" />
+    <Content Include="Content\bootstrap-grid.rtl.min.css.map" />
+    <Content Include="Content\bootstrap-grid.rtl.css.map" />
+    <Content Include="Content\bootstrap-grid.min.css.map" />
+    <Content Include="Content\bootstrap-grid.css.map" />
+    <None Include="packages.config" />
+    <Content Include="Scripts\bootstrap.min.js.map" />
+    <Content Include="Scripts\bootstrap.js.map" />
+    <Content Include="Scripts\bootstrap.esm.min.js.map" />
+    <Content Include="Scripts\bootstrap.esm.js.map" />
+    <Content Include="Scripts\bootstrap.bundle.min.js.map" />
+    <Content Include="Scripts\bootstrap.bundle.js.map" />
+    <Content Include="Scripts\jquery-3.7.0.slim.min.map" />
+    <Content Include="Scripts\jquery-3.7.0.min.map" />
+  </ItemGroup>
+  <ItemGroup>
+    <TypeScriptCompile Include="Content\AdminLTE\src\html\env.d.ts" />
+    <TypeScriptCompile Include="Content\AdminLTE\src\ts\accessibility.ts" />
+    <TypeScriptCompile Include="Content\AdminLTE\src\ts\adminlte.ts" />
+    <TypeScriptCompile Include="Content\AdminLTE\src\ts\card-widget.ts" />
+    <TypeScriptCompile Include="Content\AdminLTE\src\ts\direct-chat.ts" />
+    <TypeScriptCompile Include="Content\AdminLTE\src\ts\fullscreen.ts" />
+    <TypeScriptCompile Include="Content\AdminLTE\src\ts\layout.ts" />
+    <TypeScriptCompile Include="Content\AdminLTE\src\ts\push-menu.ts" />
+    <TypeScriptCompile Include="Content\AdminLTE\src\ts\treeview.ts" />
+    <TypeScriptCompile Include="Content\AdminLTE\src\ts\util\index.ts" />
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{4A0DDDB5-7A95-4FBF-97CC-616D07737A77}" />
+    <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
+  </ItemGroup>
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
+    <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
+  </PropertyGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <Import Project="$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets" Condition="'$(VSToolsPath)' != ''" />
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v10.0\WebApplications\Microsoft.WebApplication.targets" Condition="false" />
+  <Target Name="MvcBuildViews" AfterTargets="AfterBuild" Condition="'$(MvcBuildViews)'=='true'">
+    <AspNetCompiler VirtualPath="temp" PhysicalPath="$(WebProjectOutputDir)" />
+  </Target>
+  <ProjectExtensions>
+    <VisualStudio>
+      <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
+        <WebProjectProperties>
+          <UseIIS>True</UseIIS>
+          <AutoAssignPort>True</AutoAssignPort>
+          <DevelopmentServerPort>54873</DevelopmentServerPort>
+          <DevelopmentServerVPath>/</DevelopmentServerVPath>
+          <IISUrl>https://localhost:44362/</IISUrl>
+          <NTLMAuthentication>False</NTLMAuthentication>
+          <UseCustomServer>False</UseCustomServer>
+          <CustomServerUrl>
+          </CustomServerUrl>
+          <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
+        </WebProjectProperties>
+      </FlavorProperties>
+    </VisualStudio>
+  </ProjectExtensions>
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>This project references NuGet package(s) that are missing on this computer. Use NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" Text="$([System.String]::Format('$(ErrorText)', 'packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props'))" />
+    <Error Condition="!Exists('packages\EntityFramework.6.5.1\build\EntityFramework.props')" Text="$([System.String]::Format('$(ErrorText)', 'packages\EntityFramework.6.5.1\build\EntityFramework.props'))" />
+    <Error Condition="!Exists('packages\EntityFramework.6.5.1\build\EntityFramework.targets')" Text="$([System.String]::Format('$(ErrorText)', 'packages\EntityFramework.6.5.1\build\EntityFramework.targets'))" />
+  </Target>
+  <Import Project="packages\EntityFramework.6.5.1\build\EntityFramework.targets" Condition="Exists('packages\EntityFramework.6.5.1\build\EntityFramework.targets')" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it.
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target> -->
+</Project>

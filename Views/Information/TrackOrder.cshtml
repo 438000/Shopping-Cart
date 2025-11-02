@@ -1,0 +1,87 @@
+﻿
+@{
+    ViewBag.Title = "TrackOrder";
+}
+<div class="container track-order-page">
+    <div class="page-container">
+        <h2 class="page-title">📦 Track My Order</h2>
+        <p class="page-subtitle">Enter your <strong>Order ID</strong> below to check your order status.</p>
+
+        @using (Html.BeginForm("TrackOrder", "Information", FormMethod.Post))
+        {
+            <div class="form-group">
+                <label for="orderId" class="form-label">Order ID</label>
+                <input type="text" class="form-control custom-input" name="Id" id="Id" placeholder="e.g. 1024" required />
+            </div>
+           
+            <button type="submit" class="btn btn-primary track-btn">Track Order</button>
+        }
+
+        @if (ViewBag.Status != null)
+        {
+            <div class="alert alert-info status-box">
+                @ViewBag.Status
+            </div>
+        }
+    </div>
+</div>
+
+<style>
+    .track-order-page {
+        max-width: 600px;
+        margin: 40px auto;
+        padding: 25px;
+        background: #fff;
+        border-radius: 12px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .page-title {
+        text-align: center;
+        font-size: 28px;
+        font-weight: 700;
+        color: #2c3e50;
+        margin-bottom: 10px;
+    }
+
+    .page-subtitle {
+        text-align: center;
+        color: #555;
+        font-size: 16px;
+        margin-bottom: 25px;
+    }
+
+    .form-label {
+        font-weight: 600;
+        color: #444;
+    }
+
+    .custom-input {
+        border-radius: 8px;
+        padding: 12px;
+        font-size: 15px;
+    }
+
+    .track-btn {
+        width: 100%;
+        padding: 12px;
+        font-size: 16px;
+        font-weight: 600;
+        border-radius: 8px;
+        transition: background 0.3s ease-in-out;
+        background-color:rgb(160, 26, 26);
+    }
+
+        .track-btn:hover {
+            background-color: darkred;
+        }
+
+    .status-box {
+        margin-top: 25px;
+        font-size: 16px;
+        text-align: center;
+        border-radius: 8px;
+        padding: 15px;
+    }
+</style>
+

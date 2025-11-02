@@ -1,0 +1,97 @@
+﻿
+@{
+    ViewBag.Title = "Create";
+}
+
+
+<div class="col-md-12">
+    <!--begin::Carousel Image Card-->
+    @if (ViewBag.Message!=null)
+    {
+        <label style="width:100%" class="alert alert-success">Data Inserted Successfully!</label>
+    }
+    <div class="card shadow-sm rounded-4 mb-4">
+        <!--begin::Card Header-->
+        <div class="card-header bg-primary text-white">
+            <h5 class="card-title mb-0">Add Product</h5>
+        </div>
+        <!--end::Card Header-->
+        <!--begin::Form-->
+
+        <form enctype="multipart/form-data" method="post" action="/Admin/ManageProduct/Create">
+            <!--begin::Card Body-->
+            <div class="card-body">
+                <div class="row g-3">
+
+
+                    <div class="col-md-6">
+                        <label class="form-label"> Product Name</label>
+                        <input Name="ProductName" type="text" class="form-control" />
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">ShortDescription</label>
+                        <textarea Name="Shortdescription" type="text" class="form-control"></textarea>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">LongDescription</label>
+                        <textarea Name="Longdescription" type="text" class="form-control"></textarea>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Price  </label>
+                        <input Name="Price" type="text" class="form-control" />
+                    </div>
+                    <div class="form-group col-md-6">
+                        <label class="form-label">Product Type</label>
+                        <select name="ProductTypeId" class="form-control">
+
+                            @foreach (var item in ViewBag.ProductTypeList)
+                            {
+                                <option value="@item.ProductTypeId">@item.TypeName</option>
+                            }
+
+                        </select>
+
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Upload Image1</label>
+                        <input type="file" name="img1" class="form-control" />
+
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Upload Image2</label>
+                        <input type="file" name="img2" class="form-control" />
+
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Upload Image3</label>
+                        <input type="file" name="img3" class="form-control" />
+
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Upload Image4</label>
+                        <input type="file" name="img4" class="form-control" />
+
+                    </div>
+
+                </div>
+            </div>
+            <!--end::Card Body-->
+            <!--begin::Card Footer-->
+            <div class="card-footer d-flex justify-content-end gap-2">
+                <button type="submit" class="btn btn-success">
+                    <i class="bi bi-check-circle me-1"></i> Submit
+                </button>
+                <a href="/Admin/ManageProduct/Index" class="btn btn-danger">
+                    <i class="bi bi-x-circle me-1"></i> Cancel
+                </a>
+            </div>
+            <!--end::Card Footer-->
+        </form>
+        <!--end::Form-->
+    </div>
+    <!--end::Carousel Image Card-->
+</div>
+
+
+

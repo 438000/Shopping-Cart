@@ -1,0 +1,94 @@
+﻿@model shoppingcart.Data.User
+@{
+    ViewBag.Title = "Create";
+}
+
+<div class="col-md-12">
+    <!--begin::Carousel Image Card-->
+    @if (ViewBag.Message != null)
+    {
+        <label style="width:100%" class="alert alert-success">Data Inserted Successfully!</label>
+    }
+    <div class="card shadow-sm rounded-4 mb-4">
+        <!--begin::Card Header-->
+        <div class="card-header bg-primary text-white">
+            <h5 class="card-title mb-0">Add Users</h5>
+        </div>
+        <!--end::Card Header-->
+        <!--begin::Form-->
+        <form enctype="multipart/form-data" method="post" action="/Admin/ManageUsers/Create">
+            <!--begin::Card Body-->
+            <div class="card-body">
+                <div class="row g-3">
+
+
+                    <div class="col-md-6">
+                        <label class="form-label"> First Name</label>
+                        <input name="UserFirstName" type="text" class="form-control" />
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label"> Last Name</label>
+                        <input name="LastName" type="text" class="form-control" />
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Email</label>
+                        <input name="Email" type="email" class="form-control" />
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label"> Address</label>
+                        <input name="Address" type="text" class="form-control" />
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label"> City</label>
+                        <input name="City" type="text" class="form-control" />
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label"> Country</label>
+                        <input name="Country" type="text" class="form-control" />
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label"> ZIP Code</label>
+                        <input name="ZIPCode" type="text" class="form-control" />
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label"> Telephone</label>
+                        <input name="Telephone" type="tel" class="form-control" />
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Password </label>
+                        <input name="PasswordHash" type="password" class="form-control" />
+                    </div>
+                    <div class=" form-group col-md-6">
+                        <label class="form-label"> User Type ID</label>
+                        <select name="UserTypeId" class="form-control">
+
+                            @foreach (var item in ViewBag.usertypeList)
+                            {
+                                <option value="@item.UserTypeId">@item.TypeName</option>
+                            }
+                        </select>
+                    </div>
+
+                </div>
+            </div>
+            <!--end::Card Body-->
+            <!--begin::Card Footer-->
+            <div class="card-footer d-flex justify-content-end gap-2">
+                <button type="submit" class="btn btn-success">
+                    <i class="bi bi-check-circle me-1"></i> Submit
+                </button>
+                <a href="/Admin/ManageUsers/Index" class="btn btn-danger">
+                    <i class="bi bi-x-circle me-1"></i> Cancel
+                </a>
+            </div>
+            <!--end::Card Footer-->
+        </form>
+        <!--end::Form-->
+    </div>
+    <!--end::Carousel Image Card-->
+</div>
+
+
+
+

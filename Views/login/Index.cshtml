@@ -1,0 +1,46 @@
+﻿
+@{
+    ViewBag.Title = "Index";
+}
+@section Styles {
+    <link href="@Url.Content("~/Content/frontend/css/login.css")" rel="stylesheet" />
+}
+
+@if (ViewBag.Message != null)
+{
+<label class="alert alert-danger" style="width:100%; text-align:center">@ViewBag.Message</label>
+}
+
+
+<div class="container" id="A">
+
+    <div class="form-container">
+        <h1>Login Form</h1>
+        <p>Enter your login credentials.</p><br>
+
+        <form enctype="multipart/form-data" method="post" action="/login/index">
+            <div class="col-md-12">
+
+                <label>Email</label><br />
+                <input type="email" placeholder="Email" name="Email"><br>
+            </div>
+            <div class="col-md-12">
+                <label>Password</label><br />
+                <input type="password" placeholder="Password" name="PasswordHash" /><br><br>
+
+            </div>
+
+            <div class="col-md-12">
+                <button type="submit">LOGIN</button><br><br>
+            </div>
+        </form>
+
+        <p class="signup-text">Don't have an account? <a href="~/signup/index">Sign up here</a></p>
+    </div>
+
+</div>
+
+
+
+
+

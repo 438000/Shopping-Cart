@@ -1,0 +1,42 @@
+﻿@model IEnumerable<shoppingcart.Data.Product>
+
+@{
+    ViewBag.Title = "productwidget";
+    Layout = null;
+}
+
+
+@foreach (var item in Model)
+{
+    <div class="product-widget">
+        <div class="product-img">
+            <img src="@item.ImageUrl" alt="@item.ProductName">
+        </div>
+        <div class="product-body">
+            <p class="product-category">@item.ProductType.TypeName</p>
+            <h3 class="product-name"><a href="/Productpage/detail/@item.ProductId">@item.ProductName</a></h3>
+            <h4 class="product-price">@item.Price</h4>
+        </div>
+    </div>
+}
+<style>
+    .product-img {
+        width: 150px;
+        height: 200px;
+        overflow: hidden;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin: 0 auto; 
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+       
+
+   
+</style>
+
+
+
